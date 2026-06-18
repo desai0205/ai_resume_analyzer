@@ -46,7 +46,7 @@ gem "pdf-reader", "~> 2.14"
 gem "docx", "~> 0.8"
 
 group :development, :test do
-  gem "rspec-rails", "~> 7.1"
+  gem "rspec-rails", "~> 8.0"
   gem "factory_bot_rails"
   gem "webmock"
 
