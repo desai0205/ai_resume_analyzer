@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "AI Resume Analyzer" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ai Resume Analyzer">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-slate-50 min-h-screen">
+    <header class="bg-white border-b border-slate-200 shadow-sm">
+      <div class="container mx-auto px-5 py-4 flex items-center justify-between">
+        <%= link_to root_path, class: "flex items-center gap-2" do %>
+          <span class="text-2xl font-bold text-indigo-600">AI Resume Analyzer</span>
+        <% end %>
+        <%= link_to "New Analysis", new_analysis_path, class: "text-sm font-medium text-indigo-600 hover:text-indigo-800" %>
+      </div>
+    </header>
+
+    <% if flash[:notice] %>
+      <div class="container mx-auto px-5 mt-4">
+        <div class="rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3">
+          <%= flash[:notice] %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="container mx-auto px-5 mt-4">
+        <div class="rounded-lg bg-red-50 border border-red-200 text-red-800 px-4 py-3">
+          <%= flash[:alert] %>
+        </div>
+      </div>
+    <% end %>
+
+    <main class="container mx-auto px-5 py-8 max-w-5xl">
+      <%= yield %>
+    </main>
+  </body>
+</html>

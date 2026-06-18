@@ -1,0 +1,15 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+  <h2 class="text-lg font-semibold text-slate-900 mb-4">Match Score</h2>
+
+  <div class="flex items-end gap-4 mb-4">
+    <span class="text-5xl font-bold <%= score_text_color_class(analysis.match_score) %>">
+      <%= analysis.match_score_percentage %>%
+    </span>
+    <span class="text-sm text-slate-500 pb-2">compatibility with job description</span>
+  </div>
+
+  <div class="w-full bg-slate-200 rounded-full h-4 overflow-hidden">
+    <div class="<%= score_color_class(analysis.match_score) %> h-4 rounded-full transition-all duration-500"
+         style="width: <%= analysis.match_score_percentage %>%"></div>
+  </div>
+</div>

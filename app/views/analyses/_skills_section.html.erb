@@ -1,0 +1,15 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+  <h2 class="text-lg font-semibold text-slate-900 mb-4"><%= title %></h2>
+
+  <% if skills.present? %>
+    <div class="flex flex-wrap gap-2">
+      <% skills.each do |skill| %>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border <%= color_class %>">
+          <%= skill %>
+        </span>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-sm text-slate-500">None identified.</p>
+  <% end %>
+</div>

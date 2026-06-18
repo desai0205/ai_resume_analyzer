@@ -1,0 +1,15 @@
+<% content_for :title, "Analysis Results" %>
+
+<div class="space-y-6"
+     data-controller="analysis-poll"
+     data-analysis-poll-status-url-value="<%= status_analysis_path(@analysis) %>"
+     data-analysis-poll-in-progress-value="<%= @analysis.in_progress? %>">
+
+  <% if @analysis.in_progress? %>
+    <%= render "processing" %>
+  <% elsif @analysis.failed? %>
+    <%= render "failed", analysis: @analysis %>
+  <% else %>
+    <%= render "results", analysis: @analysis %>
+  <% end %>
+</div>

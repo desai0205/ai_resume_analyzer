@@ -1,0 +1,46 @@
+<div data-analysis-poll-target="results">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">Analysis Results</h1>
+      <p class="mt-1 text-sm text-slate-500">Analyzed on <%= analysis.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+    </div>
+    <%= link_to "New Analysis", new_analysis_path, class: "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500" %>
+  </div>
+
+  <div class="mt-6 space-y-6">
+    <%= render "match_score", analysis: analysis %>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <%= render "skills_section",
+            title: "Matching Skills",
+            skills: analysis.matching_skills,
+            color_class: "bg-emerald-100 text-emerald-800 border-emerald-200" %>
+
+      <%= render "skills_section",
+            title: "Missing Skills",
+            skills: analysis.missing_skills,
+            color_class: "bg-red-100 text-red-800 border-red-200" %>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <%= render "text_list_section",
+            title: "Resume Strengths",
+            items: analysis.strengths_list,
+            icon_color: "text-emerald-600" %>
+
+      <%= render "text_list_section",
+            title: "Areas for Improvement",
+            items: analysis.improvements_list,
+            icon_color: "text-amber-600" %>
+    </div>
+
+    <% if analysis.resume_summary.present? %>
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+        <h2 class="text-lg font-semibold text-slate-900 mb-3">Suggested Resume Summary</h2>
+        <p class="text-slate-700 leading-relaxed"><%= analysis.resume_summary %></p>
+      </div>
+    <% end %>
+
+    <%= render "interview_questions", analysis: analysis %>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<% content_for :title, "Analyze Resume" %>
+
+<div class="max-w-3xl mx-auto">
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold text-slate-900">Analyze Your Resume</h1>
+    <p class="mt-2 text-slate-600">Upload your resume and paste a job description to get AI-powered insights.</p>
+  </div>
+
+  <%= render "form", analysis: @analysis %>
+</div>

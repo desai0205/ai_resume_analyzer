@@ -1,0 +1,13 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+  <h2 class="text-lg font-semibold text-slate-900 mb-4">Interview Questions</h2>
+
+  <% if analysis.interview_questions.present? %>
+    <ol class="space-y-3 list-decimal list-inside">
+      <% analysis.interview_questions.each do |question| %>
+        <li class="text-slate-700 leading-relaxed pl-2"><%= question %></li>
+      <% end %>
+    </ol>
+  <% else %>
+    <p class="text-sm text-slate-500">No interview questions generated.</p>
+  <% end %>
+</div>
